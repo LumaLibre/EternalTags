@@ -59,7 +59,7 @@ public class Setting implements SettingHolder {
      */
     public static RoseSetting<String> FORMATTED_PLACEHOLDER = create(
             "formatted-placeholder", SettingSerializers.STRING, "None",
-            "The placeholder that will show when the player has no active tag."
+            "Text that will show when an invalid placeholder is called."
     );
 
     /**
@@ -82,6 +82,12 @@ public class Setting implements SettingHolder {
             "Use this to establish a prefix and suffix for the tag in the placeholder.",
             "Example: 'tag-formatting: '%tag% <white><reset>' to add a space and white color on the end of the tag."
     );
+
+    /**
+     * The option for using another tag when a player doesn't have a tag set.
+     */
+    public static RoseSetting<String> DEFAULT_TAG = create("default-tag", STRING,
+            "", "Default tag to be used when a player doesn't have a tag set. Leave blank to disable.");
 
     // TODO: save-data-sql
 

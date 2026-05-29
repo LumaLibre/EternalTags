@@ -396,7 +396,7 @@ public class TagsManager extends Manager {
      * @return The display tag.
      */
     public String getDisplayTag(@Nullable Tag tag, OfflinePlayer player, @NotNull String placeholder) {
-        if (tag == null) return placeholder; // Return the placeholder if the tag is null
+        if (tag == null) return TagsUtils.colorAsString(PlaceholderAPI.setPlaceholders(player, placeholder)); // Return the placeholder if the tag is null
 
         StringPlaceholders.Builder placeholders = StringPlaceholders.builder();
         placeholders.addAll(this.getTagPlaceholders(tag));

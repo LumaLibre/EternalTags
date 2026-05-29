@@ -77,8 +77,12 @@ public class Expansion extends PlaceholderExpansion {
 
         // These tags are different and dont always want formattedPlaceholder
         if (param.equalsIgnoreCase("active")) return String.valueOf(tag != null); // Return true if the tag is not null
-        if (param.equalsIgnoreCase("tag")) return this.manager.getDisplayTag(tag, player, ""); // Return the tag with the player's tag
-        if (param.equalsIgnoreCase("tag_stripped")) return tag != null ? tag.getContent() : ""; // Return nothing when the tag is null
+
+        Tag defaultTag = this.manager.getCachedTags().get(Setting.DEFAULT_TAG.get());
+        String defaultTagContent = defaultTag != null ? defaultTag.getContent() : "";
+
+        if (param.equalsIgnoreCase("tag")) return this.manager.getDisplayTag(tag, player, defaultTagContent); // Return the tag with the player's tag
+        if (param.equalsIgnoreCase("tag_stripped")) return tag != null ? tag.getContent() : defaultTagContent; // Return nothing when the tag is null
 
         // Has unlocked is a double special case
 //        if (param.equalsIgnoreCase("has-unlocked")) {
